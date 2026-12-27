@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101c2c" />
+    <title>Terra Tycoon 3D</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Mundo 3D de Terra Tycoon"></main>
+
+    <section id="auth" class="overlay">
+      <form id="auth-form" class="panel auth-panel">
+        <p class="eyebrow">MUNDO COMPARTIDO</p>
+        <h1>Terra Tycoon</h1>
+        <p class="muted">Crea tu personaje, compra parcelas y construye en el mismo mundo que los demás jugadores.</p>
+        <label>
+          Usuario
+          <input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required />
+        </label>
+        <label>
+          Contraseña
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required />
+        </label>
+        <div class="auth-actions">
+          <button type="submit">Entrar</button>
+          <button id="register" type="button" class="secondary">Crear cuenta</button>
+        </div>
+        <p id="auth-message" class="message" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="hud" hidden>
+      <div class="panel stats">
+        <div><span class="label">Oro</span><strong id="gold">0</strong></div>
+        <div><span class="label">Jugadores</span><strong id="players">1</strong></div>
+        <div><span class="label">Estado</span><strong id="connection">Conectando</strong></div>
+      </div>
+
+      <aside class="panel actions">
+        <p class="eyebrow">TU PROPIEDAD</p>
+        <h2 id="parcel-title">Selecciona una parcela</h2>
+        <p id="parcel-detail" class="muted">Haz clic en el terreno para ver su precio.</p>
+        <button id="buy" type="button" disabled>Comprar parcela</button>
+        <div class="build-grid">
+          <button type="button" data-build="house" disabled>Casa</button>
+          <button type="button" data-build="farm" disabled>Granja</button>
+          <button type="button" data-build="tower" disabled>Torre</button>
+        </div>
+        <button id="collect" type="button" class="secondary">Recolectar ingresos</button>
+        <button id="logout" type="button" class="link-button">Cerrar sesión</button>
+      </aside>
+
+      <div class="panel help">
+        <strong>Controles</strong>
+        <span>WASD o flechas: mover</span>
+        <span>Arrastrar: cámara</span>
+        <span>Clic: seleccionar parcela</span>
+      </div>
+    </section>
+
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "terra-tycoon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Terra Tycoon 3D: mundo procedural online con cuentas, multijugador y Supabase.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test shared/*.test.js server/*.test.js",
+    "check": "node --check server/index.js && node --check src/main.js && node --check src/engine.js && node --check src/network.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "express": "^4.21.2",
+    "three": "^0.171.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "vite": "^6.0.5"
+  }
+}
